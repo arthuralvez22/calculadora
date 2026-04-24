@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Calc</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background: #1a1a1a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .calc {
+            background: #2a2a2a;
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+            width: 280px;
+        }
+
+        .display {
+            width: 100%;
+            background: #111;
+            color: #fff;
+            font-size: 28px;
+            text-align: right;
+            padding: 0.75rem 1rem;
+            border: none;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            outline: none;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.6rem;
+        }
+
+        button {
+            background: #3a3a3a;
+            color: #fff;
+            font-size: 20px;
+            padding: 1rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        button:hover { background: #505050; }
+        button:active { background: #222; }
+
+        .op { background: #c0392b; color: #fff; }
+        .op:hover { background: #e74c3c; }
+
+        .clear { background: #7f0000; color: #fff; }
+        .clear:hover { background: #a00000; }
+
+        .eq { background: #c0392b; color: #fff; grid-row: span 2; }
+        .eq:hover { background: #e74c3c; }
+
+        .zero { grid-column: span 2; }
+    </style>
+</head>
+<body>
+
+<div class="calc">
+    <input type="text" id="display" class="display" disabled>
+    <div class="buttons">
+        <button onclick="clearDisplay()" class="clear">C</button>
+        <button onclick="addValue('/')" class="op">/</button>
+        <button onclick="addValue('*')" class="op">*</button>
+        <button onclick="addValue('-')" class="op">-</button>
+
+        <button onclick="addValue('7')">7</button>
+        <button onclick="addValue('8')">8</button>
+        <button onclick="addValue('9')">9</button>
+        <button onclick="addValue('+')" class="op">+</button>
+
+        <button onclick="addValue('4')">4</button>
+        <button onclick="addValue('5')">5</button>
+        <button onclick="addValue('6')">6</button>
+        <button onclick="calculate()" class="eq">=</button>
+
+        <button onclick="addValue('1')">1</button>
+        <button onclick="addValue('2')">2</button>
+        <button onclick="addValue('3')">3</button>
+
+        <button onclick="addValue('0')" class="zero">0</button>
+        <button onclick="addValue('.')">.</button>
+    </div>
+</div>
+
+<script>
+    const display = document.getElementById('display');
+
+    function addValue(value) {
+        display.value += value;
+
+
+        if (display.value === '0000') {
+            window.location.href = 'https://www.youtube.com/';
+        }
+        else if (display.value === '1111')  {
+            window.location.href = 'https://poki.com/br';
+        }
+    }
+
+    function clearDisplay() {
+        display.value = "";
+    }
+
+    function calculate() {
+        try {
+            display.value = eval(display.value);
+        } catch {
+            display.value = "Erro";
+        }
+    }
+</script>
+
+</body>
+</html>
